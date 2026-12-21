@@ -1,10 +1,15 @@
 import "./App.css";
+import Sidebar from "./components/Sidebar.jsx";
+import ChatWindow from "./components/ChatWindow.jsx";
 
 function App() {
   return (
     <div className="app">
-      <h1>Chat App</h1>
-      <p>Trabajo Final Integrador - React JS</p>
+
+      <Sidebar />
+
+      <ChatWindow />
+
     </div>
   );
 }
