@@ -1,14 +1,15 @@
-function MessageList() {
+function MessageList({ mensajes }) {
   return (
     <div className="message-list">
 
-      <div className="message sent">
-        ¡Hola, Sofía!
-      </div>
-
-      <div className="message received">
-        ¡Hola! ¿Cómo estás?
-      </div>
+      {mensajes.map((mensaje) => (
+        <div
+          key={mensaje.id}
+          className={`message ${mensaje.tipo}`}
+        >
+          {mensaje.texto}
+        </div>
+      ))}
 
     </div>
   );

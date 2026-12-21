@@ -2,13 +2,16 @@ import ChatHeader from "./ChatHeader.jsx";
 import MessageList from "./MessageList.jsx";
 import MessageInput from "./MessageInput.jsx";
 
-function ChatWindow() {
+function ChatWindow({ chat }) {
   return (
     <section className="chat-window">
 
-      <ChatHeader nombre="Sofía" estado="Online" />
+      <ChatHeader
+        nombre={chat.nombre}
+        estado={chat.estado}
+      />
 
-      <MessageList />
+      <MessageList mensajes={chat.mensajes} />
 
       <MessageInput />
 

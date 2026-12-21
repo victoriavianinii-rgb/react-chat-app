@@ -1,6 +1,6 @@
 import ChatItem from "./ChatItem.jsx";
 
-function Sidebar() {
+function Sidebar({ chats }) {
   return (
     <aside className="sidebar">
 
@@ -11,9 +11,15 @@ function Sidebar() {
       </button>
 
       <div className="chat-list">
-        <ChatItem nombre="Sofía" estado="Online" />
-        <ChatItem nombre="Martín" estado="Offline" />
-        <ChatItem nombre="Lucía" estado="Online" />
+
+        {chats.map((chat) => (
+          <ChatItem
+            key={chat.id}
+            nombre={chat.nombre}
+            estado={chat.estado}
+          />
+        ))}
+
       </div>
 
     </aside>

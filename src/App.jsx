@@ -1,14 +1,15 @@
 import "./App.css";
 import Sidebar from "./components/Sidebar.jsx";
 import ChatWindow from "./components/ChatWindow.jsx";
+import chats from "./data/chats.js";
 
 function App() {
   return (
     <div className="app">
 
-      <Sidebar />
+      <Sidebar chats={chats} />
 
-      <ChatWindow />
+      <ChatWindow chat={chats[0]} />
 
     </div>
   );
