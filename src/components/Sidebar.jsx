@@ -1,6 +1,10 @@
 import ChatItem from "./ChatItem.jsx";
 
-function Sidebar({ chats }) {
+function Sidebar({
+  chats,
+  chatActivoId,
+  onSeleccionarChat
+}) {
   return (
     <aside className="sidebar">
 
@@ -17,6 +21,8 @@ function Sidebar({ chats }) {
             key={chat.id}
             nombre={chat.nombre}
             estado={chat.estado}
+            activo={chat.id === chatActivoId}
+            onSeleccionar={() => onSeleccionarChat(chat.id)}
           />
         ))}
 

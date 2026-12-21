@@ -1,6 +1,16 @@
-function ChatItem({ nombre, estado }) {
+function ChatItem({
+  nombre,
+  estado,
+  activo,
+  onSeleccionar
+}) {
   return (
-    <div className="chat-item">
+    <button
+      type="button"
+      className={`chat-item ${activo ? "active" : ""}`}
+      onClick={onSeleccionar}
+    >
+
       <div className="avatar">
         {nombre[0]}
       </div>
@@ -9,7 +19,8 @@ function ChatItem({ nombre, estado }) {
         <h3>{nombre}</h3>
         <p>{estado}</p>
       </div>
-    </div>
+
+    </button>
   );
 }
 
