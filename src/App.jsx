@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Sidebar from "./components/Sidebar.jsx";
 import ChatWindow from "./components/ChatWindow.jsx";
@@ -6,13 +6,75 @@ import chatsIniciales from "./data/chats.js";
 
 function App() {
 
-  const [chats, setChats] = useState(chatsIniciales);
+  const [chats, setChats] = useState(() => {
 
-  const [chatActivoId, setChatActivoId] = useState(1);
+    try {
+
+      const chatsGuardados =
+        localStorage.getItem("chats");
+
+      if (chatsGuardados) {
+
+        const datos = JSON.parse(chatsGuardados);
+
+        if (Array.isArray(datos) && datos.length > 0) {
+          return datos;
+        }
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Error al recuperar los chats:",
+        error
+      );
+    }
+
+    return chatsIniciales;
+  });
+
+  const [chatActivoId, setChatActivoId] =
+    useState(chats[0].id);
 
   const chatActivo = chats.find(
     (chat) => chat.id === chatActivoId
   );
+
+  useEffect(() => {
+
+    try {
+
+      localStorage.setItem(
+        "chats",
+        JSON.stringify(chats)
+      );
+
+    } catch (error) {
+
+      console.error(
+        "Error al guardar los chats:",
+        error
+      );
+    }
+
+  }, [chats]);
+
+  function crearChat(nombre) {
+
+    const nuevoChat = {
+      id: crypto.randomUUID(),
+      nombre: nombre,
+      estado: "Online",
+      mensajes: []
+    };
+
+    setChats((chatsAnteriores) => [
+      ...chatsAnteriores,
+      nuevoChat
+    ]);
+
+    setChatActivoId(nuevoChat.id);
+  }
 
   function agregarMensaje(chatId, mensaje) {
 
@@ -60,6 +122,7 @@ function App() {
         chats={chats}
         chatActivoId={chatActivoId}
         onSeleccionarChat={setChatActivoId}
+        onCrearChat={crearChat}
       />
 
       <ChatWindow
