@@ -14,7 +14,23 @@ function App() {
     (chat) => chat.id === chatActivoId
   );
 
+  function agregarMensaje(chatId, mensaje) {
+
+    setChats((chatsAnteriores) =>
+      chatsAnteriores.map((chat) =>
+        chat.id === chatId
+          ? {
+              ...chat,
+              mensajes: [...chat.mensajes, mensaje]
+            }
+          : chat
+      )
+    );
+  }
+
   function enviarMensaje(texto) {
+
+    const chatId = chatActivoId;
 
     const nuevoMensaje = {
       id: crypto.randomUUID(),
@@ -22,16 +38,19 @@ function App() {
       tipo: "sent"
     };
 
-    setChats((chatsAnteriores) =>
-      chatsAnteriores.map((chat) =>
-        chat.id === chatActivoId
-          ? {
-              ...chat,
-              mensajes: [...chat.mensajes, nuevoMensaje]
-            }
-          : chat
-      )
-    );
+    agregarMensaje(chatId, nuevoMensaje);
+
+    setTimeout(() => {
+
+      const respuesta = {
+        id: crypto.randomUUID(),
+        texto: "¡Gracias por tu mensaje!",
+        tipo: "received"
+      };
+
+      agregarMensaje(chatId, respuesta);
+
+    }, 2000);
   }
 
   return (
