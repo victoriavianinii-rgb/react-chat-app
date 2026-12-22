@@ -2,7 +2,8 @@ import ChatHeader from "./ChatHeader.jsx";
 import MessageList from "./MessageList.jsx";
 import MessageInput from "./MessageInput.jsx";
 
-function ChatWindow({ chat }) {
+function ChatWindow({ chat, onEnviarMensaje }) {
+
   return (
     <section className="chat-window">
 
@@ -13,7 +14,10 @@ function ChatWindow({ chat }) {
 
       <MessageList mensajes={chat.mensajes} />
 
-      <MessageInput />
+      <MessageInput
+        key={chat.id}
+        onEnviarMensaje={onEnviarMensaje}
+      />
 
     </section>
   );

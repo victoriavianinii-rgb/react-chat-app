@@ -131,3 +131,16 @@
 .chat-item.active {
   background-color: #cccccc;
 }
+
+.message-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message-input input {
+  min-width: 0;
+}
+
+.message {
+  overflow-wrap: anywhere;
+}
