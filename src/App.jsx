@@ -36,6 +36,9 @@ function App() {
   const [chatActivoId, setChatActivoId] =
     useState(chats[0].id);
 
+  const [mostrarChatMobile, setMostrarChatMobile] =
+    useState(false);
+
   const chatActivo = chats.find(
     (chat) => chat.id === chatActivoId
   );
@@ -59,6 +62,11 @@ function App() {
 
   }, [chats]);
 
+  function seleccionarChat(chatId) {
+    setChatActivoId(chatId);
+    setMostrarChatMobile(true);
+  }
+
   function crearChat(nombre) {
 
     const nuevoChat = {
@@ -73,7 +81,7 @@ function App() {
       nuevoChat
     ]);
 
-    setChatActivoId(nuevoChat.id);
+    seleccionarChat(nuevoChat.id);
   }
 
   function agregarMensaje(chatId, mensaje) {
@@ -115,19 +123,24 @@ function App() {
     }, 2000);
   }
 
-  return (
-    <div className="app">
+    return (
+    <div
+      className={`app ${
+        mostrarChatMobile ? "mobile-chat-open" : ""
+      }`}
+    >
 
       <Sidebar
         chats={chats}
         chatActivoId={chatActivoId}
-        onSeleccionarChat={setChatActivoId}
+        onSeleccionarChat={seleccionarChat}
         onCrearChat={crearChat}
       />
 
       <ChatWindow
         chat={chatActivo}
         onEnviarMensaje={enviarMensaje}
+        onVolver={() => setMostrarChatMobile(false)}
       />
 
     </div>

@@ -2,7 +2,11 @@ import ChatHeader from "./ChatHeader.jsx";
 import MessageList from "./MessageList.jsx";
 import MessageInput from "./MessageInput.jsx";
 
-function ChatWindow({ chat, onEnviarMensaje }) {
+function ChatWindow({
+  chat,
+  onEnviarMensaje,
+  onVolver
+}) {
 
   return (
     <section className="chat-window">
@@ -10,6 +14,7 @@ function ChatWindow({ chat, onEnviarMensaje }) {
       <ChatHeader
         nombre={chat.nombre}
         estado={chat.estado}
+        onVolver={onVolver}
       />
 
       <MessageList mensajes={chat.mensajes} />

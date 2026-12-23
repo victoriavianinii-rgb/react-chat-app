@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Send } from "lucide-react";
 
 function MessageInput({ onEnviarMensaje }) {
 
@@ -8,7 +9,7 @@ function MessageInput({ onEnviarMensaje }) {
 
     event.preventDefault();
 
-    if (texto.trim() === "") {
+    if (!texto.trim()) {
       return;
     }
 
@@ -26,15 +27,20 @@ function MessageInput({ onEnviarMensaje }) {
       <input
         type="text"
         placeholder="Escribí un mensaje..."
+        aria-label="Escribir mensaje"
         value={texto}
-        onChange={(event) => setTexto(event.target.value)}
+        onChange={(event) =>
+          setTexto(event.target.value)
+        }
       />
 
       <button
         type="submit"
-        disabled={texto.trim() === ""}
+        disabled={!texto.trim()}
+        aria-label="Enviar mensaje"
+        title="Enviar mensaje"
       >
-        Enviar
+        <Send size={20} />
       </button>
 
     </form>
